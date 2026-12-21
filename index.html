@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="description" content="Open your phone camera and stand inside a racing garage with a sports car, a motorbike and more. No QR code, no app.">
+  <title>Racing Garage AR · Racing garage + 5 cool items</title>
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+</head>
+<body data-scene="garage" data-color="#ff7a1a" data-walk="1"
+  data-hint="Walk to get closer, turn your phone to look around. Pinch to zoom, touch an item and slide to move it"
+  data-desc="A real size racing garage with dark walls, neon lights, a roller door, a brick wall with a neon GARAGE sign, a workbench with a pegboard full of tools, a tire stack, checkered flags and a race poster. It has 5 cool items: a sports car, a motorbike, a tool box, a racing helmet and a skateboard. Open the camera and you are standing in the middle of the garage.">
+  <script src="splash.js?v=1" data-icon="garage" data-color="#ff7a1a" data-title="Racing Garage" data-sub="Racing garage + 5 cool items"></script>
+  <header class="bar">
+    <div class="bar-inner">
+      <span class="logo" aria-hidden="true"></span>
+      <div class="bar-title">
+        <strong>Racing Garage AR</strong>
+        <span>Racing garage 3D + 5 items · iPhone &amp; Android</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="3D preview of the garage">
+      <model-viewer
+        id="viewer"
+        alt="3D model of the garage"
+        camera-controls
+        touch-action="pan-y"
+        shadow-intensity="0.6"
+        exposure="1.05"
+        environment-image="neutral"
+        camera-orbit="0deg 52deg auto"
+        interaction-prompt="none"
+        loading="eager">
+        <div class="progress" slot="progress-bar"><span></span></div>
+      </model-viewer>
+      <button class="ar-button" id="xrBtn" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 3.5 7.25v9.5L12 21.5l8.5-4.75v-9.5L12 2.5Zm0 2.29 6.2 3.46L12 11.7 5.8 8.25 12 4.79ZM5.5 9.97l5.5 3.07v6.14l-5.5-3.07V9.97Zm7.5 9.21v-6.14l5.5-3.07v6.14L13 19.18Z"/></svg>
+        Open camera: enter the garage
+      </button>
+      <p class="stage-hint" id="stageHint">Drag to rotate · pinch / scroll to zoom</p>
+    </section>
+
+    <section class="details" aria-live="polite">
+      <p class="eyebrow" id="eyebrow">Whole room</p>
+      <h1 id="name">Racing Garage</h1>
+      <p class="tagline" id="desc"></p>
+    </section>
+
+    <nav class="picker" aria-label="Choose an item">
+      <div class="picker-track" id="picker" role="list"></div>
+    </nav>
+
+    <section class="how">
+      <h2>How to enter the garage</h2>
+      <ol>
+        <li><span class="num">1</span><div><strong>Tap “Open camera: enter the garage”</strong><p>Android (Chrome): tap “Allow” for the camera. iPhone (Safari): tap “Allow” for the camera and for Motion &amp; Orientation; if the room does not move with your phone, tap “Enable phone motion”. No QR code and no app to install.</p></div></li>
+        <li><span class="num">2</span><div><strong>Hold your phone at chest height and walk</strong><p>The 3D garage with its ceiling appears all around you: the roller door and the sports car are in front, the workbench on the right, the motorbike and tire stack on the left. Turn around to look. Walk forward, backward or sideways and you move inside the garage too (about 55 cm per step). Pinch with two fingers to zoom.</p></div></li>
+        <li><span class="num">3</span><div><strong>Move the items</strong><p>Every item has a name label. Touch an item and slide your finger: it moves to the workbench, the low cabinet or the floor you point at (the car and the motorbike always stay on the floor), and the other items stay where they are.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="desktop-only" id="openOnPhone" hidden>
+      <img src="img/qr-site.png" alt="QR code to open this page on your phone" width="132" height="132">
+      <div>
+        <h2>Open on your phone for camera mode</h2>
+        <p>This QR code only opens the website from a laptop. The AR mode itself needs no QR code. On a laptop you can still rotate and zoom the room.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Simple 3D models made for a university assignment.</footer>
+
+  <div id="xrOverlay" class="xr-overlay" hidden>
+    <div class="xr-top">
+      <p class="xr-status" id="xrStatus"></p>
+      <button type="button" class="xr-btn" data-ui id="xrExit">Exit</button>
+    </div>
+    <div class="xr-bottom" id="xrBottom" hidden>
+      <div class="xr-chips" id="xrChips" data-ui></div>
+      <button type="button" class="xr-btn" data-ui id="xrReset">Reset all positions</button>
+    </div>
+  </div>
+
+  <script type="module" src="room-page.js?v=1"></script>
+</body>
+</html>
